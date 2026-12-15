@@ -42,6 +42,7 @@ def main():
         print(Style.BRIGHT + Fore.RED + _("ccache is disabled in your configuration.") + Style.RESET_ALL)
         exit(0)
 
+    cpu_hz_before = None
     if is_cpufreq_configured():
         cpu_hz_before = sys_get_cpu_max_scaling_freq()
         cpu_hz = config.cpu_hz
@@ -56,7 +57,12 @@ def main():
             run(["revdep-rebuild", "-i", "--", "--keep-going", "y"], check=True)
         else:
             if not args.nosync:
-                run(["emerge", "--sync"], check=True)
+                try:
+                    run(["emerge", "--sync"], check=True)
+                except CalledProcessError as e:
+                    if geteuid() != 0:
+                        raise
+                    print(Style.BRIGHT + Fore.YELLOW + _("Warning: 'emerge --sync' finished with errors (exit code {0}). Continuing anyway...").format(e.returncode) + Style.RESET_ALL)
             run(["emaint", "cleanresume", "-f"], check=True)
             run(["emerge", "--update", "--newuse", "--deep", "-v", "--keep-going", "y", "@world", "--backtrack=60", "--with-bdeps", "y", "--changed-deps", "y"], check=True)
             run(["emerge", "-v", "@preserved-rebuild", "--keep-going", "y"], check=True)
@@ -67,7 +73,7 @@ def main():
             print(Style.BRIGHT + Fore.RED + _("Execution failed. myemerge requires root privileges to manage packages and CPU settings.") + Style.RESET_ALL)
             exit(1)
         raise e
-
-    if is_cpufreq_configured():
-        if sys_set_cpu_max_scaling_freq(cpu_hz_before):
-            print(_("CPUs frequency set to {0}").format(int(cpu_hz_before)))
+    finally:
+        if cpu_hz_before is not None:
+            if sys_set_cpu_max_scaling_freq(cpu_hz_before):
+                print(_("CPUs frequency set to {0}").format(int(cpu_hz_before)))
