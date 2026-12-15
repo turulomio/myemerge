@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 12:04+0100\n"
+"POT-Creation-Date: 2026-12-15 09:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,6 +64,10 @@ msgstr ""
 
 #, python-brace-format
 msgid "CPUs frequency set to {0}"
+msgstr ""
+
+#, python-brace-format
+msgid "Warning: 'emerge --sync' finished with errors (exit code {0}). Continuing anyway..."
 msgstr ""
 
 msgid "Execution failed. myemerge requires root privileges to manage packages and CPU settings."

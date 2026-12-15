@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: myemerge 1.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 11:49+0100\n"
+"POT-Creation-Date: 2026-12-15 09:42+0100\n"
 "PO-Revision-Date: 2026-10-31 08:11+0100\n"
 "Last-Translator: turulomio <turulomio@yahoo.es>\n"
 "Language-Team: Spanish\n"
@@ -66,6 +66,10 @@ msgstr "ccache está desactivado en tu configuración."
 #, python-brace-format
 msgid "CPUs frequency set to {0}"
 msgstr "La frequencia de las CPU se ha establecido a {0}"
+
+#, python-brace-format
+msgid "Warning: 'emerge --sync' finished with errors (exit code {0}). Continuing anyway..."
+msgstr "Aviso: 'emerge --sync' finalizó con errores (código de salida {0}). Continuando de todos modos..."
 
 msgid "Execution failed. myemerge requires root privileges to manage packages and CPU settings."
 msgstr "La ejecución falló. myemerge requiere privilegios de root para gestionar paquetes y la configuración de la CPU."
